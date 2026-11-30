@@ -2,6 +2,7 @@ import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import TambahSiswaForm from "./TambahSiswaForm";
 import EditSiswaForm from "./EditSiswaForm";
+import HapusSiswaButton from "./HapusSiswaButton";
 
 export default async function SiswaAdminPage() {
   const { data: dataSiswa, error } = await supabaseAdmin
@@ -93,7 +94,11 @@ export default async function SiswaAdminPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <EditSiswaForm siswa={siswa} />
+                      <div className="flex items-center gap-2">
+                        <EditSiswaForm siswa={siswa} />
+
+                        <HapusSiswaButton id={siswa.id} nama={siswa.nama} />
+                      </div>
                     </td>
                   </tr>
                 ))

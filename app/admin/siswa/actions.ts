@@ -4,9 +4,9 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 // ==========================================
-// TAMBAH SISWA
+// CEK LOGIN DAN AKSES ADMIN
 // ==========================================
-export async function tambahSiswa(formData: FormData) {
+async function periksaAdmin() {
   const supabase = await createClient();
 
   const {
@@ -15,22 +15,41 @@ export async function tambahSiswa(formData: FormData) {
 
   if (!user) {
     return {
+      supabase,
       berhasil: false,
       pesan: "Silakan login terlebih dahulu.",
     };
   }
 
-  const { data: profil, error: errorProfil } = await supabase
+  const { data: profil, error } = await supabase
     .from("profiles")
     .select("role")
     .eq("id", user.id)
     .single();
 
-  if (errorProfil || profil?.role !== "admin") {
+  if (error || profil?.role !== "admin") {
     return {
+      supabase,
       berhasil: false,
       pesan: "Kamu tidak memiliki akses admin.",
     };
+  }
+
+  return {
+    supabase,
+    berhasil: true,
+    pesan: "",
+  };
+}
+
+// ==========================================
+// TAMBAH SISWA
+// ==========================================
+export async function tambahSiswa(formData: FormData) {
+  const akses = await periksaAdmin();
+
+  if (!akses.berhasil) {
+    return { berhasil: false, pesan: akses.pesan };
   }
 
   const nama = String(formData.get("nama") ?? "").trim();
@@ -42,10 +61,7 @@ export async function tambahSiswa(formData: FormData) {
     .toUpperCase();
 
   if (!nama || !kelas || !tempat_pkl || !pembimbing || !kode) {
-    return {
-      berhasil: false,
-      pesan: "Semua kolom wajib diisi.",
-    };
+    return { berhasil: false, pesan: "Semua kolom wajib diisi." };
   }
 
   if (!/^[A-Z0-9]{6,12}$/.test(kode)) {
@@ -55,7 +71,7 @@ export async function tambahSiswa(formData: FormData) {
     };
   }
 
-  const { error } = await supabase.from("siswa").insert({
+  const { error } = await akses.supabase.from("siswa").insert({
     nama,
     kelas,
     tempat_pkl,
@@ -67,61 +83,29 @@ export async function tambahSiswa(formData: FormData) {
     console.error("ERROR TAMBAH SISWA:", error);
 
     if (error.code === "23505") {
-      return {
-        berhasil: false,
-        pesan: "Kode siswa sudah digunakan.",
-      };
+      return { berhasil: false, pesan: "Kode siswa sudah digunakan." };
     }
 
-    return {
-      berhasil: false,
-      pesan: "Gagal menyimpan data siswa.",
-    };
+    return { berhasil: false, pesan: "Gagal menyimpan data siswa." };
   }
 
   revalidatePath("/admin/siswa");
 
-  return {
-    berhasil: true,
-    pesan: "Siswa berhasil ditambahkan.",
-  };
+  return { berhasil: true, pesan: "Siswa berhasil ditambahkan." };
 }
 
 // ==========================================
 // EDIT SISWA
 // ==========================================
 export async function ubahSiswa(id: number, formData: FormData) {
-  const supabase = await createClient();
+  const akses = await periksaAdmin();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return {
-      berhasil: false,
-      pesan: "Silakan login terlebih dahulu.",
-    };
-  }
-
-  const { data: profil, error: errorProfil } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  if (errorProfil || profil?.role !== "admin") {
-    return {
-      berhasil: false,
-      pesan: "Kamu tidak memiliki akses admin.",
-    };
+  if (!akses.berhasil) {
+    return { berhasil: false, pesan: akses.pesan };
   }
 
   if (!Number.isInteger(id) || id <= 0) {
-    return {
-      berhasil: false,
-      pesan: "ID siswa tidak valid.",
-    };
+    return { berhasil: false, pesan: "ID siswa tidak valid." };
   }
 
   const nama = String(formData.get("nama") ?? "").trim();
@@ -133,10 +117,7 @@ export async function ubahSiswa(id: number, formData: FormData) {
     .toUpperCase();
 
   if (!nama || !kelas || !tempat_pkl || !pembimbing || !kode) {
-    return {
-      berhasil: false,
-      pesan: "Semua kolom wajib diisi.",
-    };
+    return { berhasil: false, pesan: "Semua kolom wajib diisi." };
   }
 
   if (!/^[A-Z0-9]{6,12}$/.test(kode)) {
@@ -146,15 +127,9 @@ export async function ubahSiswa(id: number, formData: FormData) {
     };
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await akses.supabase
     .from("siswa")
-    .update({
-      nama,
-      kelas,
-      tempat_pkl,
-      pembimbing,
-      kode,
-    })
+    .update({ nama, kelas, tempat_pkl, pembimbing, kode })
     .eq("id", id)
     .select("id")
     .maybeSingle();
@@ -163,29 +138,53 @@ export async function ubahSiswa(id: number, formData: FormData) {
     console.error("ERROR UBAH SISWA:", error);
 
     if (error.code === "23505") {
-      return {
-        berhasil: false,
-        pesan: "Kode siswa sudah digunakan.",
-      };
+      return { berhasil: false, pesan: "Kode siswa sudah digunakan." };
     }
 
-    return {
-      berhasil: false,
-      pesan: "Gagal memperbarui data siswa.",
-    };
+    return { berhasil: false, pesan: "Gagal memperbarui data siswa." };
   }
 
   if (!data) {
-    return {
-      berhasil: false,
-      pesan: "Data siswa tidak ditemukan.",
-    };
+    return { berhasil: false, pesan: "Data siswa tidak ditemukan." };
   }
 
   revalidatePath("/admin/siswa");
 
-  return {
-    berhasil: true,
-    pesan: "Data siswa berhasil diperbarui.",
-  };
+  return { berhasil: true, pesan: "Data siswa berhasil diperbarui." };
+}
+
+// ==========================================
+// HAPUS SISWA
+// ==========================================
+export async function hapusSiswa(id: number) {
+  const akses = await periksaAdmin();
+
+  if (!akses.berhasil) {
+    return { berhasil: false, pesan: akses.pesan };
+  }
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return { berhasil: false, pesan: "ID siswa tidak valid." };
+  }
+
+  const { data, error } = await akses.supabase
+    .from("siswa")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    console.error("ERROR HAPUS SISWA:", error);
+    return { berhasil: false, pesan: "Gagal menghapus data siswa." };
+  }
+
+  if (!data) {
+    return { berhasil: false, pesan: "Data siswa tidak ditemukan." };
+  }
+
+  revalidatePath("/admin/siswa");
+  revalidatePath("/admin/jurnal");
+
+  return { berhasil: true, pesan: "Data siswa berhasil dihapus." };
 }
