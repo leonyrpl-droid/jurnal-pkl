@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import TambahSiswaForm from "./TambahSiswaForm";
-import EditSiswaForm from "./EditSiswaForm";
-import HapusSiswaButton from "./HapusSiswaButton";
+import TabelSiswa from "./TabelSiswa";
 
 export default async function SiswaAdminPage() {
   const { data: dataSiswa, error } = await supabaseAdmin
@@ -43,69 +42,15 @@ export default async function SiswaAdminPage() {
           <TambahSiswaForm />
         </div>
 
-        {/* TOTAL SISWA */}
         <div className="mb-6 rounded-xl border bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Total Siswa</p>
-
           <p className="mt-2 text-3xl font-bold text-blue-700">
             {dataSiswa.length}
           </p>
         </div>
 
-        {/* TABEL DATA SISWA */}
-        <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-blue-50 text-gray-700">
-              <tr>
-                <th className="px-5 py-4">No.</th>
-                <th className="px-5 py-4">Nama Siswa</th>
-                <th className="px-5 py-4">Kelas</th>
-                <th className="px-5 py-4">Tempat PKL</th>
-                <th className="px-5 py-4">Kode Siswa</th>
-                <th className="px-5 py-4">Aksi</th>
-              </tr>
-            </thead>
-
-            <tbody className="divide-y divide-gray-100">
-              {dataSiswa.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="px-5 py-8 text-center text-gray-500"
-                  >
-                    Belum ada data siswa.
-                  </td>
-                </tr>
-              ) : (
-                dataSiswa.map((siswa, index) => (
-                  <tr key={siswa.id} className="transition hover:bg-gray-50">
-                    <td className="px-5 py-4">{index + 1}</td>
-
-                    <td className="px-5 py-4 font-semibold text-gray-800">
-                      {siswa.nama}
-                    </td>
-
-                    <td className="px-5 py-4">{siswa.kelas}</td>
-
-                    <td className="px-5 py-4">{siswa.tempat_pkl}</td>
-
-                    <td className="px-5 py-4 font-medium text-blue-700">
-                      {siswa.kode}
-                    </td>
-
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-2">
-                        <EditSiswaForm siswa={siswa} />
-
-                        <HapusSiswaButton id={siswa.id} nama={siswa.nama} />
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        {/* TABEL DAN PENCARIAN SISWA */}
+        <TabelSiswa dataSiswa={dataSiswa} />
       </div>
     </main>
   );

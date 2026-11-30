@@ -1,72 +1,59 @@
-import Link from "next/link";
 
-export default function AdminPage() {
+import Link from "next/link";
+import { supabaseAdmin } from "@/lib/supabase-admin";
+import TambahSiswaForm from "./siswa/TambahSiswaForm";
+import TabelSiswa from "./siswa/TabelSiswa";
+
+export default async function SiswaAdminPage() {
+  const { data: dataSiswa, error } = await supabaseAdmin
+    .from("siswa")
+    .select("id, nama, kelas, tempat_pkl, pembimbing, kode")
+    .order("nama", { ascending: true });
+
+  if (error) {
+    console.error("ERROR DATA SISWA:", error);
+    throw new Error("Gagal mengambil data siswa dari database.");
+  }
+
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8">
-          <p className="mb-2 text-sm font-semibold text-blue-700">
-            PANEL ADMINISTRATOR
-          </p>
+        <Link
+          href="/admin"
+          className="mb-6 inline-block text-sm font-medium text-blue-700 hover:underline"
+        >
+          ← Kembali ke Dashboard
+        </Link>
 
-          <h1 className="text-3xl font-bold text-gray-900">Dashboard Admin</h1>
-
-          <p className="mt-2 text-gray-500">
-            Kelola data siswa dan pantau jurnal kegiatan PKL.
-          </p>
-        </div>
-
-        <div className="mb-8 grid gap-5 md:grid-cols-3">
-          <div className="rounded-xl border bg-white p-6 shadow-sm">
-            <p className="text-sm text-gray-500">Total Siswa</p>
-            <p className="mt-3 text-3xl font-bold text-blue-700">0</p>
-          </div>
-
-          <div className="rounded-xl border bg-white p-6 shadow-sm">
-            <p className="text-sm text-gray-500">Total Jurnal</p>
-            <p className="mt-3 text-3xl font-bold text-gray-900">0</p>
-          </div>
-
-          <div className="rounded-xl border bg-white p-6 shadow-sm">
-            <p className="text-sm text-gray-500">Menunggu Pemeriksaan</p>
-            <p className="mt-3 text-3xl font-bold text-amber-600">0</p>
-          </div>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-3 text-xl font-bold text-gray-800">Data Siswa</h2>
-
-            <p className="mb-5 text-sm text-gray-500">
-              Lihat dan kelola informasi siswa yang mengikuti kegiatan PKL.
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-blue-700">
+              PANEL ADMIN
             </p>
 
-            <Link
-              href="/admin/siswa"
-              className="inline-block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800"
-            >
-              Kelola Siswa →
-            </Link>
-          </div>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Manajemen Siswa
+            </h1>
 
-          <div className="rounded-xl border bg-white p-6 shadow-sm">
-            <h2 className="mb-3 text-xl font-bold text-gray-800">
-              Pemeriksaan Jurnal
-            </h2>
-
-            <p className="mb-5 text-sm text-gray-500">
-              Periksa catatan kegiatan siswa dan berikan persetujuan atau
-              revisi.
+            <p className="mt-2 text-gray-500">
+              Daftar siswa yang mengikuti praktik kerja lapangan.
             </p>
-
-            <Link
-              href="/admin/jurnal"
-              className="inline-block rounded-lg bg-indigo-700 px-5 py-3 font-semibold text-white hover:bg-indigo-800"
-            >
-              Periksa Jurnal →
-            </Link>
           </div>
+
+          <TambahSiswaForm />
         </div>
+
+        {/* TOTAL SISWA */}
+        <div className="mb-6 rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-sm text-gray-500">Total Siswa</p>
+
+          <p className="mt-2 text-3xl font-bold text-blue-700">
+            {dataSiswa.length}
+          </p>
+        </div>
+
+        {/* TABEL DAN PENCARIAN SISWA */}
+        <TabelSiswa dataSiswa={dataSiswa} />
       </div>
     </main>
   );
