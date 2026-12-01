@@ -2,6 +2,8 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import TombolAksiJurnal from "./TombolAksiJurnal";
 
+export const instant = false;
+
 export default async function AdminJurnalPage() {
   const supabase = await createClient();
 
@@ -24,6 +26,7 @@ export default async function AdminJurnalPage() {
     .order("tanggal", { ascending: false });
 
   if (error) {
+    console.error("ERROR AMBIL JURNAL:", error);
     throw new Error("Gagal mengambil data jurnal: " + error.message);
   }
 

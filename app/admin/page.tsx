@@ -1,8 +1,9 @@
-
 import Link from "next/link";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import TambahSiswaForm from "./siswa/TambahSiswaForm";
 import TabelSiswa from "./siswa/TabelSiswa";
+
+export const instant = false;
 
 export default async function SiswaAdminPage() {
   const { data: dataSiswa, error } = await supabaseAdmin
@@ -14,6 +15,8 @@ export default async function SiswaAdminPage() {
     console.error("ERROR DATA SISWA:", error);
     throw new Error("Gagal mengambil data siswa dari database.");
   }
+
+  const siswa = dataSiswa ?? [];
 
   return (
     <main className="min-h-screen bg-gray-50 px-6 py-12">
@@ -48,12 +51,12 @@ export default async function SiswaAdminPage() {
           <p className="text-sm text-gray-500">Total Siswa</p>
 
           <p className="mt-2 text-3xl font-bold text-blue-700">
-            {dataSiswa.length}
+            {siswa.length}
           </p>
         </div>
 
         {/* TABEL DAN PENCARIAN SISWA */}
-        <TabelSiswa dataSiswa={dataSiswa} />
+        <TabelSiswa dataSiswa={siswa} />
       </div>
     </main>
   );
