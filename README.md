@@ -22,6 +22,12 @@ Aplikasi Jurnal PKL adalah aplikasi berbasis web untuk membantu siswa mencatat k
 - Meminta revisi jurnal dengan memberikan catatan.
 - Logout dari akun admin.
 
+## Akun Admin
+
+- **Halaman Login:** `/login`
+- **Email:** leonyrpl@gmail.com
+- **Password:** Dirahasiakan dan dikelola melalui Supabase Auth.
+
 ## Teknologi yang Digunakan
 
 - Next.js
