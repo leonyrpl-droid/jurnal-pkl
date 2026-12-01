@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50">
       <section className="bg-gradient-to-r from-blue-700 to-indigo-800 px-6 py-20 text-white">
         <div className="mx-auto max-w-6xl">
           <p className="mb-4 font-semibold text-blue-200">
@@ -18,12 +18,21 @@ export default function Home() {
             kelola jurnal PKL secara praktis dalam satu aplikasi.
           </p>
 
-          <Link
-            href="/masuk"
-            className="inline-block rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
-          >
-            Mulai Isi Jurnal →
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/masuk"
+              className="rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
+            >
+              Login Siswa
+            </Link>
+
+            <Link
+              href="/login"
+              className="rounded-lg border border-white px-7 py-3 font-semibold text-white hover:bg-white/10"
+            >
+              Login Admin
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -48,13 +57,14 @@ export default function Home() {
 
         <div className="rounded-xl border bg-white p-6 shadow-sm">
           <h2 className="mb-3 text-xl font-bold text-gray-800">
-            Penilaian Pembimbing
+            Pemeriksaan Admin
           </h2>
           <p className="text-gray-600">
-            Pembimbing dapat memeriksa dan memberikan catatan pada jurnal.
+            Admin dapat memeriksa jurnal, menyetujui, atau meminta revisi dengan
+            memberikan catatan.
           </p>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
