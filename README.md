@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jurnal PKL
 
-## Getting Started
+Aplikasi Jurnal PKL adalah aplikasi berbasis web untuk membantu siswa mencatat kegiatan Praktik Kerja Lapangan (PKL) dan memudahkan admin memantau serta memeriksa jurnal siswa.
 
-First, run the development server:
+## Fitur Aplikasi
+
+### Fitur Siswa
+
+- Login menggunakan kode siswa.
+- Melihat dashboard dan jurnal pribadi.
+- Menambahkan jurnal kegiatan PKL.
+- Mengedit dan menghapus jurnal sesuai ketentuan.
+- Melihat status persetujuan atau revisi jurnal.
+- Melihat catatan revisi dari admin.
+
+### Fitur Admin
+
+- Login menggunakan akun admin.
+- Melihat data siswa dan seluruh jurnal.
+- Menambahkan, mengedit, mencari, dan menghapus data siswa.
+- Menyetujui jurnal siswa.
+- Meminta revisi jurnal dengan memberikan catatan.
+- Logout dari akun admin.
+
+## Teknologi yang Digunakan
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Supabase
+- Git dan GitHub
+- Vercel
+
+## Persyaratan
+
+- Node.js
+- npm
+- Akun Supabase
+
+## Cara Menjalankan Aplikasi
+
+1. Clone repository:
+
+   ```bash
+   git clone https://github.com/leonyrpl-droid/jurnal-pkl.git
+   ```
+
+2. Masuk ke folder proyek:
+
+   ```bash
+   cd jurnal-pkl
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Buat file `.env.local` di folder utama proyek, kemudian isi dengan konfigurasi Supabase:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=URL_SUPABASE_KAMU
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=KUNCI_PUBLISHABLE_KAMU
+   SUPABASE_SECRET_KEY=KUNCI_SECRET_KAMU
+   SISWA_SESSION_SECRET=SECRET_SESSION_KAMU
+   ```
+
+   Ganti nilai tersebut dengan konfigurasi milik proyek Supabase. Jangan membagikan file `.env.local` ke publik.
+
+5. Jalankan aplikasi:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Buka browser dan akses:
+
+   http://localhost:3000
+
+## Pemeriksaan Kode
+
+Jalankan perintah berikut:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Aplikasi dapat di-deploy menggunakan Vercel dengan menghubungkan repository GitHub dan mengatur environment variables yang diperlukan.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Repository GitHub
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+https://github.com/leonyrpl-droid/jurnal-pkl
